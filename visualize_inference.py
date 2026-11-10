@@ -1,13 +1,14 @@
 import argparse
+import pathlib
 
 import matplotlib.pyplot as plt
 import networkx as nx
 import torch
 from torch.nn import Linear
-from torch_geometric.data import Data
+from torch_geometric.data import Data, Batch
 from torch_geometric.nn import GATConv, GCNConv, SAGEConv, TAGConv
 
-from msd_dataset import MSDFloorplanGraphDataset, ROOM_NAMES
+from msd_dataset import MSDFloorplanGraphDataset, ROOM_NAMES, load_pickle
 from msd_model import Model
 
 
@@ -51,6 +52,8 @@ def load_model(model_path, device):
         n_hidden=checkpoint["n_hidden"],
         in_channels=checkpoint["in_channels"],
         out_channels=checkpoint["out_channels"],
+        feature_mask=checkpoint.get("feature_mask"),
+        feature_dropout=checkpoint.get("feature_dropout", 0.0),
     )
     model.load_state_dict(checkpoint["model_state_dict"])
     model = model.to(device)
@@ -68,7 +71,7 @@ def load_graph_data(args, checkpoint, device):
             raise ValueError(f"{args.graph_pt} is missing node features.")
         data = adapt_feature_dim(data, checkpoint)
         graph_label = args.graph_pt
-        node_ids = torch.arange(data.num_nodes)
+        node_ids = getattr(data, "original_node_ids", torch.arange(data.num_nodes)).clone().cpu()
         return data.to(device), graph_label, node_ids
 
     if args.graph_in_dir is None or args.graph_id is None:
@@ -81,6 +84,7 @@ def load_graph_data(args, checkpoint, device):
         num_zoning_types=checkpoint.get("num_zoning_types"),
         feature_mode=checkpoint.get("feature_mode", "structural"),
         semantic_features=checkpoint.get("semantic_features", "none"),
+        split_components=checkpoint.get("split_components", False),
     )
 
     try:
@@ -88,9 +92,23 @@ def load_graph_data(args, checkpoint, device):
     except ValueError as exc:
         raise ValueError(f"Graph id {args.graph_id} was not found in {args.graph_in_dir}") from exc
 
-    data = adapt_feature_dim(dataset[graph_index], checkpoint)
+    if dataset.split_components:
+        samples = [dataset[i] for i, parent_id in enumerate(dataset.sample_graph_ids)
+                   if parent_id == args.graph_id]
+        data = Batch.from_data_list(samples)
+    else:
+        data = dataset[graph_index]
+    data = adapt_feature_dim(data, checkpoint)
     graph_label = args.graph_id
     node_ids = data.original_node_ids.clone()
+
+    source_graph = load_pickle(
+        str(pathlib.Path(args.graph_in_dir) / f"{args.graph_id}.pickle")
+    )
+    geometries = [source_graph.nodes[int(node_id)].get("geometry") for node_id in node_ids]
+    if all(geometry is not None for geometry in geometries):
+        data.geometry = geometries
+
     return data.to(device), graph_label, node_ids
 
 
@@ -191,6 +209,23 @@ def render_classified_graph(
     plt.close(fig)
 
 
+def save_labeled_graph(path, data, pred, node_ids, graph_label, model_path):
+    labeled_data = data.clone().cpu()
+    labeled_data.predicted_room_type = pred.clone().cpu()
+    labeled_data.original_node_ids = node_ids.clone().cpu()
+
+    payload = {
+        "data": labeled_data,
+        "room_names": ROOM_NAMES,
+        "source_graph": str(graph_label),
+        "model_path": str(model_path),
+    }
+    output_path = pathlib.Path(path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(payload, output_path)
+    print(f"Saved labeled graph to {output_path}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", required=True, help="Path to trained checkpoint")
@@ -198,6 +233,12 @@ def main():
     parser.add_argument("--graph-id", type=int, help="Numeric graph id to visualize")
     parser.add_argument("--graph-pt", help="Path to a .pt graph payload such as generated_graph.pt")
     parser.add_argument("--save-path", default=None, help="Optional path to save the figure")
+    parser.add_argument("--no-show", action="store_true", help="Do not open an interactive plot window")
+    parser.add_argument(
+        "--save-graph-path",
+        default=None,
+        help="Optional path to save the graph with predicted_room_type attached to every node",
+    )
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -205,6 +246,16 @@ def main():
     data, graph_label, node_ids = load_graph_data(args, checkpoint, device)
 
     pred = predict_node_classes(model, data)
+    if args.save_graph_path:
+        save_labeled_graph(
+            args.save_graph_path,
+            data,
+            pred,
+            node_ids,
+            graph_label,
+            args.model_path,
+        )
+
     graph = pyg_data_to_networkx(data)
     pos = graph_layout(graph, seed=42)
     render_classified_graph(
@@ -214,7 +265,7 @@ def main():
         pos,
         save_path=args.save_path,
         graph_label=graph_label,
-        show=True,
+        show=not args.no_show,
     )
 
 

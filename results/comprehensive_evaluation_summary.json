@@ -1,0 +1,15 @@
+{
+  "reference_room_accuracy": 0.5526532291238173,
+  "reference_macro_f1": 0.42419740557670593,
+  "generated_room_accuracy": 0.32266556972439325,
+  "generated_macro_f1": 0.2108916570308759,
+  "best_aligned_edge_f1": 0.7235717178490556,
+  "joint_labeled_edge_f1": 0.16797624578342457,
+  "end_to_end_edge_accuracy_correlation": {
+    "pearson_r": 0.5761855334335906,
+    "pearson_p": 5.992625763371142e-72,
+    "spearman_rho": 0.5303637550973884,
+    "spearman_p": 3.0960469286266294e-59
+  },
+  "geometry_available": false
+}

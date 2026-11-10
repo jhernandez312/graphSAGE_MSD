@@ -26,6 +26,7 @@ def predict_graphs(model, dataset, device):
             predictions.append(
                 {
                     "graph_id": int(data.graph_id.item()),
+                    "component_id": int(data.component_id.item()),
                     "node_ids": data.original_node_ids.cpu(),
                     "pred": pred,
                 }
@@ -35,6 +36,20 @@ def predict_graphs(model, dataset, device):
 
 def build_subset(items, indices):
     return [items[i] for i in indices]
+
+
+def grouped_split(items, val_ratio, seed):
+    """Split parents first; all component siblings stay in the same partition."""
+    if not 0.0 <= val_ratio < 1.0:
+        raise ValueError("--val_ratio must be in the range [0.0, 1.0).")
+    parents = sorted({int(data.graph_id.item()) for data in items})
+    if len(parents) < 2:
+        raise ValueError("Need at least two parent graphs for a validation split.")
+    count = min(len(parents) - 1, max(1, round(len(parents) * val_ratio))) if val_ratio else 0
+    order = torch.randperm(len(parents), generator=torch.Generator().manual_seed(seed)).tolist()
+    validation = {parents[i] for i in order[:count]}
+    return ([i for i, data in enumerate(items) if int(data.graph_id.item()) not in validation],
+            [i for i, data in enumerate(items) if int(data.graph_id.item()) in validation])
 
 
 def apply_semantic_dropout(data, base_feature_dim, semantic_feature_dim, dropout_prob):
@@ -128,26 +143,11 @@ def train_graphsage(args, device=None, seed=42):
         keep_non_rooms=args.keep_non_rooms,
         feature_mode=args.feature_mode,
         semantic_features=args.semantic_features,
+        split_components=args.split_components,
     )
     all_labeled = [train_dataset[i] for i in range(len(train_dataset))]
 
-    if not 0.0 <= args.val_ratio < 1.0:
-        raise ValueError("--val_ratio must be in the range [0.0, 1.0).")
-
-    num_graphs = len(all_labeled)
-    if num_graphs < 2:
-        raise ValueError("Need at least 2 labeled graphs to create a validation split.")
-
-    val_size = int(round(num_graphs * args.val_ratio))
-    if args.val_ratio > 0.0 and val_size == 0:
-        val_size = 1
-    if val_size >= num_graphs:
-        val_size = num_graphs - 1
-
-    split_generator = torch.Generator().manual_seed(args.split_seed)
-    shuffled_indices = torch.randperm(num_graphs, generator=split_generator).tolist()
-    val_indices = shuffled_indices[:val_size]
-    train_indices = shuffled_indices[val_size:]
+    train_indices, val_indices = grouped_split(all_labeled, args.val_ratio, args.split_seed)
 
     train = build_subset(all_labeled, train_indices)
     val = build_subset(all_labeled, val_indices)
@@ -166,6 +166,7 @@ def train_graphsage(args, device=None, seed=42):
             num_zoning_types=train_dataset.num_zoning_types,
             feature_mode=args.feature_mode,
             semantic_features=args.semantic_features,
+            split_components=args.split_components,
         )
         test = [test_dataset[i] for i in range(len(test_dataset))]
         print(f"test graphs: {len(test)}")
@@ -260,6 +261,8 @@ def train_graphsage(args, device=None, seed=42):
                 "base_feature_dim": base_feature_dim,
                 "semantic_feature_dim": semantic_feature_dim,
                 "semantic_dropout": args.semantic_dropout,
+                "split_components": args.split_components,
+                "input_ordering_version": train_dataset.input_ordering_version,
                 "best_val_acc": best_val_acc,
                 "best_epoch": best_epoch,
             }
@@ -309,6 +312,8 @@ def train_graphsage(args, device=None, seed=42):
         "base_feature_dim": base_feature_dim,
         "semantic_feature_dim": semantic_feature_dim,
         "semantic_dropout": args.semantic_dropout,
+        "split_components": args.split_components,
+        "input_ordering_version": train_dataset.input_ordering_version,
     }
     model_path = outpath / "model.pt"
     torch.save(checkpoint, model_path)
@@ -346,6 +351,12 @@ def build_arg_parser():
     parser.add_argument("--feature_mode", choices=["structural", "zoning"], default="structural", help="Node feature construction mode")
     parser.add_argument("--semantic_features", choices=["none", "room_shape"], default="none", help="Optional semantic feature columns to append")
     parser.add_argument("--semantic_dropout", type=float, default=0.0, help="Probability of zeroing semantic columns per training graph")
+    parser.add_argument(
+        "--split_components",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Treat input connected components as independent examples",
+    )
     return parser
 
 

@@ -115,10 +115,31 @@ Use `uv run python msd_train.py --help` for all training options.
 ```powershell
 uv run python visualize_inference.py `
   --model-path ".\results\best_model.pt" `
-  --graph-pt ".\ablation_GraphRNN\graph-rnn\generated_graph.pt"
+  --graph-pt ".\ablation_GraphRNN\graph-rnn\generated_graph.pt" `
+  --save-graph-path ".\results\labeled_graph.pt" `
+  --no-show
 ```
 
 For a given graph, predictions remain deterministic while the model weights are unchanged.
+
+## Accuracy and topology evaluation
+
+The evaluation tools go beyond overall node-label accuracy. They keep connected
+components from the same floor plan in the same data split, measure room-level
+classification behavior, test sensitivity to missing or extra connections, and
+compare generated topology with reference floor-plan graphs. Curated reports and
+reproducible experiment outputs are stored under [`results/`](results/).
+
+Start with these summaries:
+
+- [`results/component_comparison_v2/RESULTS.md`](results/component_comparison_v2/RESULTS.md)
+- [`results/topology_accuracy_search_v2/RESULTS.md`](results/topology_accuracy_search_v2/RESULTS.md)
+- [`results/generated_component_experiment/RESULTS.md`](results/generated_component_experiment/RESULTS.md)
+- [`results/topology_robustness/RESULTS.md`](results/topology_robustness/RESULTS.md)
+- [`results/misclassification_diagnosis/RESULTS.md`](results/misclassification_diagnosis/RESULTS.md)
+
+The top-level `evaluate_*.py`, `train_topology_robustness.py`, and
+`search_topology_accuracy.py` scripts reproduce the corresponding analyses.
 
 ## GraphRNN ablation
 

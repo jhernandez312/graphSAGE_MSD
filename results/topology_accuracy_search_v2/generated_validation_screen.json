@@ -1,0 +1,398 @@
+[
+  {
+    "candidate": "basic_wide",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_wide_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.33691534399986267,
+      "tolerant": 0.372359037399292
+    }
+  },
+  {
+    "candidate": "basic_noise",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_noise_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.33622321486473083,
+      "tolerant": 0.3687891662120819
+    }
+  },
+  {
+    "candidate": "basic_noise",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_noise_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.336259663105011,
+      "tolerant": 0.36820632219314575
+    }
+  },
+  {
+    "candidate": "basic_noise",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_noise_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.336259663105011,
+      "tolerant": 0.36820632219314575
+    }
+  },
+  {
+    "candidate": "rich_group_noise",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_group_noise_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.33447471261024475,
+      "tolerant": 0.36674922704696655
+    }
+  },
+  {
+    "candidate": "rich_sage",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_sage_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3322162330150604,
+      "tolerant": 0.3659113943576813
+    }
+  },
+  {
+    "candidate": "rich_multi_noise",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_noise_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3317062556743622,
+      "tolerant": 0.364308625459671
+    }
+  },
+  {
+    "candidate": "rich_multi_noise",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_noise_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3317062556743622,
+      "tolerant": 0.364308625459671
+    }
+  },
+  {
+    "candidate": "rich_multi_noise",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_noise_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3317062556743622,
+      "tolerant": 0.364308625459671
+    }
+  },
+  {
+    "candidate": "rich_mlp",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_mlp_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3325076401233673,
+      "tolerant": 0.3641264736652374
+    }
+  },
+  {
+    "candidate": "rich_noise",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_noise_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3310505747795105,
+      "tolerant": 0.3639443516731262
+    }
+  },
+  {
+    "candidate": "rich_group_noise",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_group_noise_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.33192482590675354,
+      "tolerant": 0.3639443516731262
+    }
+  },
+  {
+    "candidate": "rich_group_noise",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_group_noise_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.33192482590675354,
+      "tolerant": 0.3639443516731262
+    }
+  },
+  {
+    "candidate": "rich_noise",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_noise_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3307591378688812,
+      "tolerant": 0.3634343445301056
+    }
+  },
+  {
+    "candidate": "rich_noise",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_noise_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3307591378688812,
+      "tolerant": 0.3634343445301056
+    }
+  },
+  {
+    "candidate": "basic_balanced",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_balanced_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.32820925116539,
+      "tolerant": 0.36215940117836
+    }
+  },
+  {
+    "candidate": "basic_balanced",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_balanced_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.32820925116539,
+      "tolerant": 0.36215940117836
+    }
+  },
+  {
+    "candidate": "basic_balanced",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_balanced_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.32820925116539,
+      "tolerant": 0.36215940117836
+    }
+  },
+  {
+    "candidate": "rich_deep",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_deep_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.330249160528183,
+      "tolerant": 0.36215940117836
+    }
+  },
+  {
+    "candidate": "basic_wide",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_wide_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.32864636182785034,
+      "tolerant": 0.36081159114837646
+    }
+  },
+  {
+    "candidate": "basic_wide",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/basic_wide_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.32864636182785034,
+      "tolerant": 0.36081159114837646
+    }
+  },
+  {
+    "candidate": "rich_mlp",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_mlp_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3279542326927185,
+      "tolerant": 0.36008304357528687
+    }
+  },
+  {
+    "candidate": "rich_mlp",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_mlp_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.32744425535202026,
+      "tolerant": 0.3600466251373291
+    }
+  },
+  {
+    "candidate": "rich_sage",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_sage_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3221258819103241,
+      "tolerant": 0.35443684458732605
+    }
+  },
+  {
+    "candidate": "rich_sage",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_sage_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3221258819103241,
+      "tolerant": 0.35443684458732605
+    }
+  },
+  {
+    "candidate": "rich_group",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_group_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3192117214202881,
+      "tolerant": 0.35152265429496765
+    }
+  },
+  {
+    "candidate": "rich_group",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_group_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3192117214202881,
+      "tolerant": 0.35152265429496765
+    }
+  },
+  {
+    "candidate": "rich_group",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_group_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3192117214202881,
+      "tolerant": 0.35152265429496765
+    }
+  },
+  {
+    "candidate": "rich_multi",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3162975311279297,
+      "tolerant": 0.3493005931377411
+    }
+  },
+  {
+    "candidate": "rich_multi",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3162975311279297,
+      "tolerant": 0.3493005931377411
+    }
+  },
+  {
+    "candidate": "rich_multi",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.31505900621414185,
+      "tolerant": 0.3470785319805145
+    }
+  },
+  {
+    "candidate": "rich_deep",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_deep_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.3123633861541748,
+      "tolerant": 0.34503862261772156
+    }
+  },
+  {
+    "candidate": "rich_deep",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_deep_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3123633861541748,
+      "tolerant": 0.34503862261772156
+    }
+  },
+  {
+    "candidate": "rich_balanced",
+    "checkpoint_objective": "robust_tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_balanced_seed_42_robust_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.3017630875110626,
+      "tolerant": 0.3315241038799286
+    }
+  },
+  {
+    "candidate": "rich_balanced",
+    "checkpoint_objective": "exact",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_balanced_seed_42_exact.pt"
+    ],
+    "validation": {
+      "exact": 0.2954975962638855,
+      "tolerant": 0.32372868061065674
+    }
+  },
+  {
+    "candidate": "rich_balanced",
+    "checkpoint_objective": "tolerant",
+    "checkpoints": [
+      "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_balanced_seed_42_tolerant.pt"
+    ],
+    "validation": {
+      "exact": 0.2954975962638855,
+      "tolerant": 0.32372868061065674
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "train": {
+    "components": 7969,
+    "nodes": 141031,
+    "wrong_label_rows": 0,
+    "wrong_degree_rows": 0
+  },
+  "test": {
+    "components": 1386,
+    "nodes": 24310,
+    "wrong_label_rows": 0,
+    "wrong_degree_rows": 0
+  }
+}

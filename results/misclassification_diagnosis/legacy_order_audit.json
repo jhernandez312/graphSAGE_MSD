@@ -1,0 +1,20 @@
+{
+  "train": {
+    "parents": 4572,
+    "components": 7969,
+    "nodes": 141031,
+    "components_with_label_misordering": 735,
+    "nodes_with_wrong_label_assignment": 8931,
+    "components_with_degree_misordering": 721,
+    "nodes_with_wrong_degree_assignment": 6239
+  },
+  "test": {
+    "parents": 800,
+    "components": 1386,
+    "nodes": 24310,
+    "components_with_label_misordering": 107,
+    "nodes_with_wrong_label_assignment": 1086,
+    "components_with_degree_misordering": 108,
+    "nodes_with_wrong_degree_assignment": 721
+  }
+}

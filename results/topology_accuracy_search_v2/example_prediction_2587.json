@@ -1,0 +1,143 @@
+{
+  "source": "/Users/sujaijitta/Downloads/archive/modified-swiss-dwellings-v2/test/graph_in/2587.pickle",
+  "objective": "generated_tolerant",
+  "selected_model": "corrected_baseline_ensemble_calibrated_groups",
+  "input_ordering_version": 2,
+  "topology_only": true,
+  "num_components": 3,
+  "predictions": [
+    {
+      "node_id": 0,
+      "component_id": 0,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 1,
+      "component_id": 0,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 2,
+      "component_id": 0,
+      "room_type": 1,
+      "room_name": "Livingroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 3,
+      "component_id": 0,
+      "room_type": 8,
+      "room_name": "Balcony",
+      "room_group": "Balcony"
+    },
+    {
+      "node_id": 4,
+      "component_id": 0,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 5,
+      "component_id": 0,
+      "room_type": 4,
+      "room_name": "Corridor",
+      "room_group": "Corridor"
+    },
+    {
+      "node_id": 6,
+      "component_id": 1,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 7,
+      "component_id": 1,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 8,
+      "component_id": 1,
+      "room_type": 1,
+      "room_name": "Livingroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 9,
+      "component_id": 1,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 10,
+      "component_id": 2,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 11,
+      "component_id": 2,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 12,
+      "component_id": 2,
+      "room_type": 8,
+      "room_name": "Balcony",
+      "room_group": "Balcony"
+    },
+    {
+      "node_id": 13,
+      "component_id": 2,
+      "room_type": 8,
+      "room_name": "Balcony",
+      "room_group": "Balcony"
+    },
+    {
+      "node_id": 14,
+      "component_id": 2,
+      "room_type": 8,
+      "room_name": "Balcony",
+      "room_group": "Balcony"
+    },
+    {
+      "node_id": 15,
+      "component_id": 2,
+      "room_type": 1,
+      "room_name": "Livingroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 16,
+      "component_id": 2,
+      "room_type": 4,
+      "room_name": "Corridor",
+      "room_group": "Corridor"
+    },
+    {
+      "node_id": 17,
+      "component_id": 2,
+      "room_type": 0,
+      "room_name": "Bedroom",
+      "room_group": "Bedroom/Livingroom"
+    },
+    {
+      "node_id": 18,
+      "component_id": 2,
+      "room_type": 1,
+      "room_name": "Livingroom",
+      "room_group": "Bedroom/Livingroom"
+    }
+  ]
+}

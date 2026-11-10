@@ -120,7 +120,13 @@ def main():
     # Make sure adjacency is binary/int for undirected graph use
     adj_matrix = (adj_matrix > 0).astype(np.int64)
 
-    payload = save_graph_payload(adj_matrix, args.out, feature_mode=args.feature_mode)
+    payload = save_graph_payload(
+        adj_matrix,
+        args.out,
+        feature_mode=args.feature_mode,
+        geometry_generated=False,
+        generator_output="topology_only",
+    )
     data = payload["data"]
     edge_index = data.edge_index
     x = data.x

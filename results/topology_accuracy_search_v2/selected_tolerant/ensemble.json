@@ -1,0 +1,38 @@
+{
+  "selection_frozen": true,
+  "selected": {
+    "tolerant": {
+      "objective": "tolerant",
+      "name": "rich_deep",
+      "checkpoints": [
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_tolerant/member_0.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_tolerant/member_1.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_tolerant/member_2.pt"
+      ],
+      "clean": {
+        "exact": 0.6272767186164856,
+        "tolerant": 0.6545242667198181,
+        "macro_f1": 0.5380351543426514
+      },
+      "noise": {
+        "exact": 0.4307882785797119,
+        "tolerant": 0.4647384583950043,
+        "macro_f1": 0.3188590705394745
+      },
+      "selection_score": 0.6545242667198181,
+      "source_checkpoints": [
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_deep_seed_42_exact.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_deep_seed_43_exact.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_deep_seed_44_exact.pt"
+      ]
+    }
+  },
+  "allowed_equivalence": [
+    [
+      "Bedroom",
+      "Livingroom"
+    ]
+  ],
+  "input_ordering_version": 2,
+  "topology_only": true
+}

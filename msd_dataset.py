@@ -18,6 +18,7 @@ ROOM_NAMES = [
 
 VALID_ROOM_IDS = set(range(9))
 DOOR_ROOM_IDS = {10, 11}
+INPUT_ORDERING_VERSION = 2
 
 
 def load_pickle(path):
@@ -61,7 +62,38 @@ def _bbox_intersection_area(box_a, box_b):
     return max(0.0, xmax - xmin) * max(0.0, ymax - ymin)
 
 
+def build_structural_features(graph):
+    n = graph.number_of_nodes()
+    if set(graph.nodes) != set(range(n)):
+        raise ValueError("Structural features require contiguous node IDs 0..n-1")
+
+    degrees = np.array([graph.degree(i) for i in range(n)], dtype=np.float32)
+
+    if n > 1:
+        norm_degree = degrees / (n - 1)
+    else:
+        norm_degree = np.zeros_like(degrees)
+
+    clustering_dict = nx.clustering(graph) #c = 2Ti/Ki(Ki-1)
+    clustering = np.array([clustering_dict[i] for i in range(n)], dtype=np.float32)
+
+    betweenness_dict = nx.betweenness_centrality(graph, normalized=True)
+    betweenness = np.array([betweenness_dict[i] for i in range(n)], dtype=np.float32)
+
+    pagerank_dict = nx.pagerank(graph) if n > 0 else {} #1-d/N + d(sum(pagerank of neighbor/ number of connections of neighbor))
+    pagerank = np.array([pagerank_dict.get(i, 0.0) for i in range(n)], dtype=np.float32)
+
+    is_leaf = (degrees == 1).astype(np.float32)
+
+    x = np.stack(
+        [degrees, norm_degree, clustering, betweenness, pagerank, is_leaf],
+        axis=1,
+    )
+    return torch.tensor(x, dtype=torch.float)
+
+
 class MSDFloorplanGraphDataset(Dataset):
+    input_ordering_version = INPUT_ORDERING_VERSION
     def __init__(
         self,
         graph_in_dir,
@@ -70,6 +102,8 @@ class MSDFloorplanGraphDataset(Dataset):
         num_zoning_types=None,
         feature_mode="structural",
         semantic_features="none",
+        use_output_semantics=True,
+        split_components=False,
     ):
         super().__init__()
         self.graph_in_dir = graph_in_dir
@@ -78,6 +112,8 @@ class MSDFloorplanGraphDataset(Dataset):
         self.has_labels = graph_out_dir is not None
         self.feature_mode = feature_mode
         self.semantic_features = semantic_features
+        self.use_output_semantics = use_output_semantics
+        self.split_components = split_components
 
         input_ids = set(_numeric_pickle_ids(graph_in_dir))
         if self.has_labels:
@@ -109,8 +145,37 @@ class MSDFloorplanGraphDataset(Dataset):
         self.base_feature_dim = self._get_base_feature_dim()
         self.semantic_feature_dim = self._get_semantic_feature_dim()
 
+        # Component membership comes exclusively from input topology. Retain the
+        # parent IDs separately so splitting never leaks sibling components.
+        self.samples = []
+        self.skipped_unlabeled_components = 0
+        for graph_id in self.graph_ids:
+            if not split_components:
+                self.samples.append((graph_id, -1, None))
+                continue
+            graph = load_pickle(os.path.join(graph_in_dir, f"{graph_id}.pickle"))
+            input_nodes = [n for n, attrs in graph.nodes(data=True)
+                           if feature_mode != "zoning" or "zoning_type" in attrs]
+            components = sorted(nx.connected_components(graph.subgraph(input_nodes)),
+                                key=lambda nodes: min(nodes))
+            labels = (load_pickle(os.path.join(graph_out_dir, f"{graph_id}.pickle"))
+                      if self.has_labels else None)
+            for component_id, nodes in enumerate(components):
+                ordered = [n for n in graph.nodes if n in nodes]
+                if labels is not None and not any(
+                    n in labels and "room_type" in labels.nodes[n]
+                    and (keep_non_rooms or int(labels.nodes[n]["room_type"]) in VALID_ROOM_IDS)
+                    for n in ordered
+                ):
+                    self.skipped_unlabeled_components += 1
+                    continue
+                self.samples.append((graph_id, component_id, ordered))
+        self.sample_graph_ids = [sample[0] for sample in self.samples]
+        if not self.samples:
+            raise ValueError("No usable graph examples found.")
+
         print(
-            f"Number of graphs: {len(self.graph_ids)} "
+            f"Number of parents: {len(self.graph_ids)}, examples: {len(self.samples)} "
             f"(labels={'yes' if self.has_labels else 'no'}, "
             f"feature_mode={self.feature_mode}, semantic_features={self.semantic_features})"
         )
@@ -146,7 +211,7 @@ class MSDFloorplanGraphDataset(Dataset):
         return max_zoning_type + 1
 
     def len(self):
-        return len(self.graph_ids)
+        return len(self.samples)
 
     def _build_edge_index(self, graph):
         edge_list = []
@@ -159,35 +224,13 @@ class MSDFloorplanGraphDataset(Dataset):
         return torch.tensor(edge_list, dtype=torch.long).t().contiguous()
 
     def _build_structural_features(self, graph):
-        n = graph.number_of_nodes()
-        degrees = np.array([d for _, d in graph.degree()], dtype=np.float32)
-
-        if n > 1:
-            norm_degree = degrees / (n - 1)
-        else:
-            norm_degree = np.zeros_like(degrees)
-
-        clustering_dict = nx.clustering(graph)
-        clustering = np.array([clustering_dict[i] for i in range(n)], dtype=np.float32)
-
-        betweenness_dict = nx.betweenness_centrality(graph, normalized=True)
-        betweenness = np.array([betweenness_dict[i] for i in range(n)], dtype=np.float32)
-
-        pagerank_dict = nx.pagerank(graph) if n > 0 else {}
-        pagerank = np.array([pagerank_dict.get(i, 0.0) for i in range(n)], dtype=np.float32)
-
-        is_leaf = (degrees == 1).astype(np.float32)
-
-        x = np.stack(
-            [degrees, norm_degree, clustering, betweenness, pagerank, is_leaf],
-            axis=1,
-        )
-        return torch.tensor(x, dtype=torch.float)
+        return build_structural_features(graph)
 
     def _build_zoning_features(self, graph):
         degrees = dict(graph.degree())
         features = []
-        for node_idx, attrs in graph.nodes(data=True):
+        for node_idx in range(graph.number_of_nodes()):
+            attrs = graph.nodes[node_idx]
             zoning_type = int(attrs["zoning_type"])
             zoning_one_hot = F.one_hot(
                 torch.tensor(zoning_type), num_classes=self.num_zoning_types
@@ -295,7 +338,7 @@ class MSDFloorplanGraphDataset(Dataset):
         return torch.tensor(semantic_features, dtype=torch.float)
 
     def get(self, index):
-        graph_id = self.graph_ids[index]
+        graph_id, component_id, component_nodes = self.samples[index]
         graph_in_full = load_pickle(os.path.join(self.graph_in_dir, f"{graph_id}.pickle"))
         graph_out_full = None
         if self.has_labels:
@@ -305,6 +348,9 @@ class MSDFloorplanGraphDataset(Dataset):
             keep_nodes = [n for n, attrs in graph_in_full.nodes(data=True) if "zoning_type" in attrs]
         else:
             keep_nodes = list(graph_in_full.nodes())
+
+        if component_nodes is not None:
+            keep_nodes = component_nodes
 
         if graph_out_full is not None:
             keep_nodes = [
@@ -331,7 +377,7 @@ class MSDFloorplanGraphDataset(Dataset):
             graph_out = nx.relabel_nodes(graph_out, relabel, copy=True)
 
         labels = []
-        for node_idx in graph_in.nodes():
+        for node_idx in range(graph_in.number_of_nodes()):
             if graph_out is not None:
                 labels.append(int(graph_out.nodes[node_idx]["room_type"]))
 
@@ -343,7 +389,10 @@ class MSDFloorplanGraphDataset(Dataset):
             raise ValueError(f"Unsupported feature_mode: {self.feature_mode}")
 
         if self.semantic_features == "room_shape":
-            semantic_x = self._build_room_shape_semantics(graph_in_full, graph_out_full, keep_nodes)
+            semantic_graph_out = graph_out_full if self.use_output_semantics else None
+            semantic_x = self._build_room_shape_semantics(
+                graph_in_full, semantic_graph_out, keep_nodes
+            )
             x = torch.cat([x, semantic_x], dim=1)
         elif self.semantic_features != "none":
             raise ValueError(f"Unsupported semantic_features mode: {self.semantic_features}")
@@ -354,6 +403,8 @@ class MSDFloorplanGraphDataset(Dataset):
             x=x,
             edge_index=edge_index,
             graph_id=torch.tensor([graph_id], dtype=torch.long),
+            parent_graph_id=torch.tensor([graph_id], dtype=torch.long),
+            component_id=torch.tensor([component_id], dtype=torch.long),
             original_node_ids=torch.tensor(keep_nodes, dtype=torch.long),
             base_feature_dim=torch.tensor([self.base_feature_dim], dtype=torch.long),
             semantic_feature_dim=torch.tensor([self.semantic_feature_dim], dtype=torch.long),

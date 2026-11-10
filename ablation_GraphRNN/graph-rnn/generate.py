@@ -110,7 +110,8 @@ def generate(num_nodes, node_model, edge_model, input_size, edge_gen_function, m
     """
     if num_nodes < 1:
         raise ValueError("num_nodes must be at least 1.")
-
+    if num_nodes == 1:
+        return np.zeros((1, 1))
     device = next(node_model.parameters()).device
 
     node_model.eval()
@@ -221,4 +222,3 @@ if __name__ == '__main__':
 
     print("Adjacency shape:", adj_matrix.shape)
     print("Number of edges:", adj_matrix.sum())
-

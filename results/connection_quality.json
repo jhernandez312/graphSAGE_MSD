@@ -1,0 +1,69 @@
+{
+  "reference_graphs": 800,
+  "generated_graphs": 800,
+  "metrics": {
+    "node_count": {
+      "reference_mean": 30.3875,
+      "reference_std": 16.188880250035826,
+      "generated_mean": 28.96625,
+      "generated_std": 14.917526971234206,
+      "wasserstein_distance": 1.4212500000000006
+    },
+    "edge_count": {
+      "reference_mean": 30.8725,
+      "reference_std": 16.868424459622776,
+      "generated_mean": 31.01125,
+      "generated_std": 17.601452310462907,
+      "wasserstein_distance": 0.68875
+    },
+    "average_degree": {
+      "reference_mean": 2.023414568384063,
+      "reference_std": 0.17510127098918485,
+      "generated_mean": 2.107714606407326,
+      "generated_std": 0.19042437185761535,
+      "wasserstein_distance": 0.08430003802326327
+    },
+    "density": {
+      "reference_mean": 0.08383444931885803,
+      "reference_std": 0.03219920792976762,
+      "generated_mean": 0.08966058084692971,
+      "generated_std": 0.03147578806040028,
+      "wasserstein_distance": 0.005927030220882151
+    },
+    "average_clustering": {
+      "reference_mean": 0.06592259778155492,
+      "reference_std": 0.08646894922390974,
+      "generated_mean": 0.07525630480342206,
+      "generated_std": 0.07776248647597575,
+      "wasserstein_distance": 0.013285827850597197
+    },
+    "transitivity": {
+      "reference_mean": 0.05081003952041339,
+      "reference_std": 0.06736984806800879,
+      "generated_mean": 0.05349479601816562,
+      "generated_std": 0.053832063436612336,
+      "wasserstein_distance": 0.01175362554393919
+    },
+    "components": {
+      "reference_mean": 1.7325,
+      "reference_std": 1.009179741175971,
+      "generated_mean": 1.0,
+      "generated_std": 0.0,
+      "wasserstein_distance": 0.7325
+    },
+    "largest_component_ratio": {
+      "reference_mean": 0.7847060609292005,
+      "reference_std": 0.2703353696952499,
+      "generated_mean": 1.0,
+      "generated_std": 0.0,
+      "wasserstein_distance": 0.21529393907079952
+    }
+  },
+  "degree_distribution_jensen_shannon": 0.0036304555758703404,
+  "paired_node_count_mae": 1.42125,
+  "paired_edge_count_mae": 4.24125,
+  "generated_connected_fraction": 1.0,
+  "reference_connected_fraction": 0.5375,
+  "checkpoint": "ablation_GraphRNN/graph-rnn/configs/checkpoints/checkpoint-96000.pth",
+  "seed": 42
+}

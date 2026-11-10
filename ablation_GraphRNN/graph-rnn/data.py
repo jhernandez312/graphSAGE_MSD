@@ -52,7 +52,8 @@ def bfs(g):
 
 class GraphDataSet(torch.utils.data.Dataset):
 
-    def __init__(self, dataset, m=None, bfs=True, training=True, train_split=0.8, graph_dir=None):
+    def __init__(self, dataset, m=None, bfs=True, training=True, train_split=0.8, graph_dir=None,
+                 split_components=True):
         """
         Arguments:
             dataset: String describing which dataset to load
@@ -68,6 +69,7 @@ class GraphDataSet(torch.utils.data.Dataset):
         self.bfs = bfs
         self.m = m
         self.graph_dir = graph_dir
+        self.split_components = split_components
 
         np.random.seed(42)
 
@@ -98,9 +100,17 @@ class GraphDataSet(torch.utils.data.Dataset):
             g.remove_edges_from(list(nx.selfloop_edges(g)))
 
         # Shuffle for random train/test slit
-        np.random.shuffle(self.graphs)
-
-        train_size = int(len(self.graphs) * train_split)
+        if dataset == 'swiss':
+            # Group before expanding: sibling components cannot cross splits.
+            parents = sorted({g.graph['parent_graph_id'] for g in self.graphs})
+            np.random.shuffle(parents)
+            train_parents = set(parents[:int(len(parents) * train_split)])
+            self.graphs = ([g for g in self.graphs if g.graph['parent_graph_id'] in train_parents]
+                           + [g for g in self.graphs if g.graph['parent_graph_id'] not in train_parents])
+            train_size = sum(g.graph['parent_graph_id'] in train_parents for g in self.graphs)
+        else:
+            np.random.shuffle(self.graphs)
+            train_size = int(len(self.graphs) * train_split)
         self.start_idx = 0 if training else train_size
         self.length = train_size if training else len(self.graphs) - train_size
 
@@ -132,7 +142,8 @@ class GraphDataSet(torch.utils.data.Dataset):
             m_dash = len(critical_strip)
             scratch.append(np.pad(critical_strip, (self.m - m_dash, 0))[::-1])
 
-        result = np.array(scratch)
+        # A singleton has no edge sequence; one zero row represents its stop.
+        result = np.array(scratch) if scratch else np.zeros((1, self.m))
         return {'x': np.pad(result, [(0, self.max_node_count - result.shape[0]), (0,0)]), 'len': result.shape[0]}
 
 
@@ -309,13 +320,12 @@ class GraphDataSet(torch.utils.data.Dataset):
 
         return retval[:graph_count]
 
-    def load_swiss_dataset(self, min_nodes=4, max_nodes=36):
+    def load_swiss_dataset(self, min_nodes=None, max_nodes=36):
         """
         Load Swiss dwelling graphs from pickle files.
 
-        Keeps only graphs that:
-        - are connected
-        - have number of nodes in [min_nodes, max_nodes]
+        Expand input components before size filtering; preserve parent identity.
+        Legacy whole-graph mode keeps only connected graphs of 4–36 nodes.
 
         Requires self.graph_dir to point to the folder containing .pickle files.
         """
@@ -347,6 +357,9 @@ class GraphDataSet(torch.utils.data.Dataset):
                 )
 
         retval = []
+        min_nodes = (1 if self.split_components else 4) if min_nodes is None else min_nodes
+        self.skipped_size_components = 0
+        self.skipped_disconnected_graphs = 0
 
         # discover pickle file in "dir" (specified in config_swiss.yaml)
         # sort files
@@ -358,28 +371,28 @@ class GraphDataSet(torch.utils.data.Dataset):
         for f in graph_files:
             g = load_pickle(os.path.join(self.graph_dir, f))
 
-            # make labels consistent
-            g = nx.convert_node_labels_to_integers(g)
-
             # remove self loops
             g.remove_edges_from(list(nx.selfloop_edges(g)))
 
-            num_nodes = g.number_of_nodes()
-
-            # filter: connected only
-            if nx.number_connected_components(g) != 1:
+            if not self.split_components and nx.number_connected_components(g) != 1:
+                self.skipped_disconnected_graphs += 1
                 continue
+            groups = (sorted(nx.connected_components(g), key=lambda nodes: min(nodes))
+                      if self.split_components else [set(g.nodes)])
+            for component_id, nodes in enumerate(groups):
+                component = g.subgraph(nodes).copy()
+                num_nodes = component.number_of_nodes()
+                if num_nodes < min_nodes or num_nodes > max_nodes:
+                    self.skipped_size_components += 1
+                    continue
+                component = nx.convert_node_labels_to_integers(component, label_attribute='original_node_id')
+                component.graph.update(parent_graph_id=int(os.path.splitext(f)[0]),
+                                       component_id=component_id)
+                retval.append(component)
+                self.max_node_count = max(self.max_node_count, max(1, num_nodes - 1))
 
-            # filter: node count range
-            if num_nodes < min_nodes or num_nodes > max_nodes:
-                continue
-
-            retval.append(g)
-
-            # IMPORTANT:
-            # __getitem__ creates result with (num_nodes - 1) rows,
-            # so max_node_count should track that sequence length
-            self.max_node_count = max(self.max_node_count, num_nodes - 1)
+        if not retval:
+            raise ValueError("No Swiss graph examples remain after filtering.")
 
         print(f"Kept {len(retval)} Swiss graphs after filtering.")
 

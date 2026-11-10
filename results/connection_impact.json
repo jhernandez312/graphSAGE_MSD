@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "graphs": 800,
+  "conditions": {
+    "original": {
+      "node_accuracy": 0.5526532291238173,
+      "mean_graph_accuracy": 0.5524543732777238,
+      "macro_f1": 0.42419740557670593,
+      "node_accuracy_change": 0.0,
+      "macro_f1_change": 0.0
+    },
+    "drop_0.25": {
+      "node_accuracy": 0.3822295351707116,
+      "mean_graph_accuracy": 0.381324680284597,
+      "macro_f1": 0.2774719297885895,
+      "node_accuracy_change": -0.1704236939531057,
+      "macro_f1_change": -0.14672547578811646
+    },
+    "drop_0.5": {
+      "node_accuracy": 0.2425750719868367,
+      "mean_graph_accuracy": 0.23968907553236932,
+      "macro_f1": 0.18435515463352203,
+      "node_accuracy_change": -0.3100781571369806,
+      "macro_f1_change": -0.2398422509431839
+    },
+    "drop_0.75": {
+      "node_accuracy": 0.13685726038667215,
+      "mean_graph_accuracy": 0.1363716788496822,
+      "macro_f1": 0.10613997280597687,
+      "node_accuracy_change": -0.4157959687371452,
+      "macro_f1_change": -0.31805743277072906
+    },
+    "no_edges": {
+      "node_accuracy": 0.06203208556149733,
+      "mean_graph_accuracy": 0.06304283099947497,
+      "macro_f1": 0.012979746796190739,
+      "node_accuracy_change": -0.49062114356232,
+      "macro_f1_change": -0.4112176587805152
+    },
+    "random_same_edge_count": {
+      "node_accuracy": 0.1515837104072398,
+      "mean_graph_accuracy": 0.1527606903668493,
+      "macro_f1": 0.10286133736371994,
+      "node_accuracy_change": -0.4010695187165775,
+      "macro_f1_change": -0.321336068212986
+    }
+  }
+}

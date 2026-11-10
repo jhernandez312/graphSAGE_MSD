@@ -1,0 +1,38 @@
+{
+  "selection_frozen": true,
+  "selected": {
+    "robust_tolerant": {
+      "objective": "robust_tolerant",
+      "name": "rich_multi_noise",
+      "checkpoints": [
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_robust_tolerant/member_0.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_robust_tolerant/member_1.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_robust_tolerant/member_2.pt"
+      ],
+      "clean": {
+        "exact": 0.6147457361221313,
+        "tolerant": 0.6430132389068604,
+        "macro_f1": 0.5071103572845459
+      },
+      "noise": {
+        "exact": 0.4997085928916931,
+        "tolerant": 0.5326387882232666,
+        "macro_f1": 0.3753568232059479
+      },
+      "selection_score": 0.5878260135650635,
+      "source_checkpoints": [
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_noise_seed_42_robust_tolerant.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_noise_seed_43_robust_tolerant.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/rich_multi_noise_seed_44_robust_tolerant.pt"
+      ]
+    }
+  },
+  "allowed_equivalence": [
+    [
+      "Bedroom",
+      "Livingroom"
+    ]
+  ],
+  "input_ordering_version": 2,
+  "topology_only": true
+}

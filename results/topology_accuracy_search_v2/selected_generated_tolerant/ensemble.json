@@ -1,0 +1,43 @@
+{
+  "selection_frozen": true,
+  "selected": {
+    "generated_tolerant": {
+      "objective": "generated_tolerant",
+      "name": "corrected_baseline_ensemble_calibrated_groups",
+      "checkpoints": [
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_generated_tolerant/member_0.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_generated_tolerant/member_1.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/topology_accuracy_search_v2/selected_generated_tolerant/member_2.pt"
+      ],
+      "decision_policy": "group_sum",
+      "group_logit_bias": [
+        0.0,
+        -1.850000023841858,
+        0.0,
+        -0.4000000059604645,
+        -1.850000023841858,
+        -1.75,
+        -1.25,
+        -0.4000000059604645
+      ],
+      "selection_score": 0.4039050042629242,
+      "generated_validation": {
+        "exact": 0.359245240688324,
+        "tolerant": 0.4039050042629242
+      },
+      "source_checkpoints": [
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/component_comparison_v2/components_seed_42.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/component_comparison_v2/components_seed_43.pt",
+        "/Users/sujaijitta/Downloads/graphSAGE_MSD/results/component_comparison_v2/components_seed_44.pt"
+      ]
+    }
+  },
+  "allowed_equivalence": [
+    [
+      "Bedroom",
+      "Livingroom"
+    ]
+  ],
+  "input_ordering_version": 2,
+  "topology_only": true
+}

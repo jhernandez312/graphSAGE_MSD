@@ -2,6 +2,10 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.DS_Store
+.matplotlib/
+output/
+tmp/
 *.slurm
 dataset.py
 inference.py
@@ -20,3 +24,13 @@ data/housegan_clean_data.npy
 # The consolidated pipeline imports these bundled GraphRNN sources.
 !ablation_GraphRNN/graph-rnn/model.py
 !ablation_GraphRNN/graph-rnn/train.py
+/ablation_GraphRNN/.venv/
+
+# Generated experiment caches and intermediate tensors. Curated reports and
+# selected inference ensembles remain trackable.
+results/**/*.pt
+!results/topology_accuracy_search_v2/selected_*/
+!results/topology_accuracy_search_v2/selected_*/*.pt
+results/**/*.log
+results/generated_component_experiment/comparison.json
+results/topology_robustness/evaluation.json
